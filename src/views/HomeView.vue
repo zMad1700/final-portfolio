@@ -17,8 +17,6 @@ const quotes = [
   'Keep learning. Keep making.',
   'A different point of view can be your strength.',
 ]
-const experienceTitleWords = ['WHERE', 'I’VE', 'CONTRIBUTED.']
-const approachTitleWords = ['CREATIVE', 'BY', 'NATURE.']
 const currentTime = ref('')
 const currentQuote = ref(quotes[Math.floor(Math.random() * quotes.length)])
 const portfolioRoot = ref(null)
@@ -89,294 +87,6 @@ function closeMenu() {
   lastScrollY = window.scrollY
 }
 
-function splitApproachText() {
-  const selectors = [
-    '#approach .eyebrow',
-    '#approach .panel-copy',
-    '#approach .tool-group h3',
-    '#approach .adobe-mark',
-    '#approach .tech-gsap b',
-    '#approach .game-list > span',
-    '#approach .process-list li > span',
-    '#approach .process-list strong',
-    '#approach .process-list p',
-    '#approach .quote-mark',
-    '#approach blockquote',
-    '#approach .quote-signoff',
-    '#approach .quote-link-text',
-  ].join(', ')
-
-  let processGlyphIndex = 0
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((element) => {
-    element.classList.add('approach-type-line')
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      if (!textNode.textContent.trim()) return
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part || /^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-
-        const mask = document.createElement('span')
-        const word = document.createElement('span')
-        mask.className = 'approach-type-mask'
-        word.className = 'approach-type-word'
-        Array.from(part).forEach((character) => {
-          const letter = document.createElement('span')
-          letter.className = 'approach-type-char'
-          if (element.closest('.process-list')) {
-            const glyph = document.createElement('span')
-            glyph.className = 'approach-auto-letter'
-            glyph.style.setProperty('--glyph-index', String(processGlyphIndex++ % 8))
-            glyph.textContent = character
-            letter.append(glyph)
-          } else {
-            letter.textContent = character
-          }
-          word.append(letter)
-        })
-        mask.append(word)
-        fragment.append(mask)
-      })
-      if (element.matches('.eyebrow')) {
-        const content = document.createElement('span')
-        content.className = 'approach-type-content'
-        content.append(fragment)
-        textNode.replaceWith(content)
-      } else {
-        textNode.replaceWith(fragment)
-      }
-    })
-  })
-}
-
-function splitArcadeText() {
-  const selectors = [
-    '#arcade .typing-intro .eyebrow',
-    '#arcade .typing-intro h2',
-    '#arcade .typing-description',
-    '#arcade .typing-how > span:last-child',
-    '#arcade .typing-label',
-    '#arcade .typing-header h3',
-    '#arcade .typing-modes button',
-    '#arcade .typing-stats > div > span',
-  ].join(', ')
-
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((element) => {
-    element.classList.add('arcade-type-line')
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      if (!textNode.textContent.trim()) return
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part || /^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-
-        const mask = document.createElement('span')
-        const word = document.createElement('span')
-        mask.className = 'arcade-type-mask'
-        word.className = 'arcade-type-word'
-        word.textContent = part
-        mask.append(word)
-        fragment.append(mask)
-      })
-
-      if (element.matches('.eyebrow')) {
-        const content = document.createElement('span')
-        content.className = 'arcade-type-content'
-        content.append(fragment)
-        textNode.replaceWith(content)
-      } else {
-        textNode.replaceWith(fragment)
-      }
-    })
-  })
-}
-
-function splitContactText() {
-  const selectors = [
-    '#contact .contact-info .eyebrow',
-    '#contact .contact-location',
-    '#contact .contact-email',
-    '#contact .contact-navigation a',
-    '#contact .contact-callout h2',
-    '#contact .contact-callout .button-label',
-  ].join(', ')
-
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((element) => {
-    element.classList.add('contact-type-line')
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      if (!textNode.textContent.trim()) return
-      if (element.matches('.contact-email') && textNode.parentElement?.tagName === 'SPAN') return
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part || /^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-
-        const mask = document.createElement('span')
-        const word = document.createElement('span')
-        mask.className = 'contact-type-mask'
-        word.className = 'contact-type-word'
-        Array.from(part).forEach((character) => {
-          const letter = document.createElement('span')
-          letter.className = 'contact-type-char'
-          letter.textContent = character
-          word.append(letter)
-        })
-        mask.append(word)
-        fragment.append(mask)
-      })
-
-      if (element.matches('.eyebrow, .contact-email, .button-label')) {
-        const content = document.createElement('span')
-        content.className = 'contact-type-content'
-        content.append(fragment)
-        textNode.replaceWith(content)
-      } else {
-        textNode.replaceWith(fragment)
-      }
-    })
-  })
-}
-
-function splitAboutText() {
-  const selectors = ['#about .about-eyebrow', '#about .about-copy > p', '#about .location-note > span:last-child'].join(', ')
-
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((element) => {
-    element.classList.add('about-type-line')
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      if (!textNode.textContent.trim()) return
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part || /^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-        const mask = document.createElement('span')
-        const word = document.createElement('span')
-        mask.className = 'about-type-mask'
-        word.className = 'about-type-word'
-        word.textContent = part
-        mask.append(word)
-        fragment.append(mask)
-      })
-
-      if (element.matches('.eyebrow')) {
-        const content = document.createElement('span')
-        content.className = 'about-type-content'
-        content.append(fragment)
-        textNode.replaceWith(content)
-      } else {
-        textNode.replaceWith(fragment)
-      }
-    })
-  })
-}
-
-function splitCardTypography() {
-  const selectors = [
-    '.education-level',
-    '.education-card h3',
-    '.education-card > p',
-    '.education-status',
-    '.experience-number',
-    '.experience-role h3',
-    '.experience-role p',
-    '.experience-type',
-  ].join(', ')
-
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((element) => {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      if (!textNode.textContent.trim()) return
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part || /^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-        const mask = document.createElement('span')
-        const word = document.createElement('span')
-        mask.className = 'directional-type-mask'
-        word.className = 'directional-type-word'
-        word.textContent = part
-        mask.append(word)
-        fragment.append(mask)
-      })
-      if (element.matches('.education-status')) {
-        const content = document.createElement('span')
-        content.className = 'directional-type-content'
-        content.append(fragment)
-        textNode.replaceWith(content)
-      } else {
-        textNode.replaceWith(fragment)
-      }
-    })
-  })
-}
-
-function splitEditorialTitles() {
-  const selectors = [
-    '#education .section-heading h2',
-    '#work .section-heading h2',
-    '#gallery .gallery-heading h2',
-  ].join(', ')
-
-  portfolioRoot.value?.querySelectorAll(selectors).forEach((title) => {
-    title.classList.add('scroll-type-title')
-    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
-    const textNodes = []
-    while (walker.nextNode()) textNodes.push(walker.currentNode)
-
-    textNodes.forEach((textNode) => {
-      const fragment = document.createDocumentFragment()
-      textNode.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return
-        if (/^\s+$/.test(part)) {
-          fragment.append(document.createTextNode(part))
-          return
-        }
-
-        // Keep each word together so character spans cannot wrap a leading
-        // glyph onto its own line on narrower screens.
-        const word = document.createElement('span')
-        word.className = 'scroll-title-word'
-        Array.from(part).forEach((character) => {
-          const letter = document.createElement('span')
-          letter.className = 'scroll-title-char'
-          letter.textContent = character
-          word.append(letter)
-        })
-        fragment.append(word)
-      })
-      textNode.replaceWith(fragment)
-    })
-  })
-}
-
 onMounted(() => {
   lastScrollY = window.scrollY
   window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true })
@@ -386,33 +96,27 @@ onMounted(() => {
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  splitApproachText()
-  splitArcadeText()
-  splitContactText()
-  splitAboutText()
-  splitCardTypography()
-  splitEditorialTitles()
-
   context = gsap.context(() => {
-    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    const intro = gsap.timeline({ delay: 1.25, defaults: { ease: 'power3.out' } })
     intro
-      .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.55 })
-      .from('.hero-title', { y: 34, opacity: 0, duration: 0.85, clearProps: 'transform,opacity' }, '-=0.25')
-      .from('.hero-copy', { y: 18, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' }, '-=0.48')
-      .from('.hero-actions > a', { y: 14, opacity: 0, duration: 0.5, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.32')
-      .from('.hero-moment', { y: 12, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, '-=0.4')
-      .from('.hero-facts > div', { y: 12, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.24')
-      .from('.portrait-card', { y: 26, opacity: 0, scale: 0.985, duration: 0.9, clearProps: 'transform,opacity' }, 0.16)
+      .from('.hero-kicker', { y: 16, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' })
+      .from('.hero-title', { y: 28, opacity: 0, duration: 0.75, clearProps: 'transform,opacity' }, '-=0.25')
+      .from('.hero-copy', { y: 16, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, '-=0.45')
+      .from('.hero-actions > a', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.3')
+      .from('.hero-moment', { y: 12, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.35')
+      .from('.hero-facts > div', { y: 12, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.25')
+      .from('.portrait-card', { y: 24, opacity: 0, scale: 0.985, duration: 0.85, clearProps: 'transform,opacity' }, 0.1)
 
     gsap.utils.toArray('[data-reveal]').forEach((element, index) => {
       gsap.fromTo(element,
-        { y: 28, opacity: 0 },
+        { y: 26, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          delay: (index % 3) * 0.045,
+          duration: 0.7,
+          delay: (index % 3) * 0.04,
           ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: element,
             start: 'top 88%',
@@ -423,158 +127,44 @@ onMounted(() => {
       )
     })
 
-    gsap.fromTo('.experience-title-char',
-      { yPercent: 115, rotationX: -45, opacity: 0 },
-      {
-        yPercent: 0,
-        rotationX: 0,
-        opacity: 1,
-        duration: 0.68,
-        stagger: 0.018,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.experience .section-heading',
-          start: 'top 80%',
-          once: true,
-          invalidateOnRefresh: true,
-        },
-      },
-    )
-
-    gsap.utils.toArray('.scroll-type-title').forEach((title) => {
-      gsap.fromTo(title.querySelectorAll('.scroll-title-char'),
-        { yPercent: 82, rotationX: -42, opacity: 0.14 },
+    gsap.utils.toArray('.section-heading h2, #arcade .typing-intro h2, #approach .skill-panel h2').forEach((heading) => {
+      gsap.fromTo(heading,
+        { y: 30, opacity: 0 },
         {
-          yPercent: 0,
-          rotationX: 0,
+          y: 0,
           opacity: 1,
-          stagger: 0.014,
-          ease: 'none',
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: title,
-            start: 'top 92%',
-            end: 'top 48%',
-            scrub: 0.8,
+            trigger: heading,
+            start: 'top 90%',
+            once: true,
             invalidateOnRefresh: true,
           },
         },
       )
     })
 
-    gsap.fromTo('.approach-title-char',
-      { yPercent: 110, rotationX: -55, opacity: 0.12 },
-      {
-        yPercent: 0,
-        rotationX: 0,
-        opacity: 1,
-        duration: 1,
-        stagger: 0.075,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.skill-panel h2',
-          start: 'top 88%',
-          end: 'top 28%',
-          scrub: 1.4,
-          invalidateOnRefresh: true,
-        },
-      },
-    )
-
-    gsap.utils.toArray('.approach-type-line').forEach((line) => {
-      gsap.fromTo(line.querySelectorAll('.approach-type-char'),
-        (index) => ({
-          x: index % 2 === 0 ? -7 : 7,
-          yPercent: index % 2 === 0 ? 44 : -34,
-          rotationX: index % 2 === 0 ? -24 : 24,
-          opacity: 0.38,
-        }),
-        {
-          x: 0,
-          yPercent: 0,
-          rotationX: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.012,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 96%',
-            end: 'top 58%',
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-          },
-        },
-      )
-    })
-
-    gsap.utils.toArray('.arcade-type-line').forEach((line) => {
-      gsap.fromTo(line.querySelectorAll('.arcade-type-word'),
-        { yPercent: 80, opacity: 0.22 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 98%',
-            end: 'top 42%',
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
-        },
-      )
-    })
-
-    gsap.utils.toArray('.contact-type-line').forEach((line) => {
-      gsap.fromTo(line.querySelectorAll('.contact-type-char'),
-        (index) => ({
-          x: [-12, 12, -7, 7][index % 4],
-          yPercent: [30, -24, -30, 24][index % 4],
-          rotationX: [18, -18, 13, -13][index % 4],
-          opacity: 0.62,
-        }),
-        {
-          x: 0,
-          yPercent: 0,
-          rotationX: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.012,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 105%',
-            end: 'top 70%',
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
-        },
-      )
-    })
-
-    // Give the contact section a clear directional entrance tied to scrolling.
     const contactDirections = [
-      { selector: '#contact .contact-info', x: -54, y: 0 },
-      { selector: '#contact .contact-callout', x: 54, y: 18 },
+      { selector: '#contact .contact-info', x: -36, y: 0 },
+      { selector: '#contact .contact-callout', x: 36, y: 14 },
     ]
     contactDirections.forEach(({ selector, x, y }) => {
       const element = document.querySelector(selector)
       if (!element) return
       gsap.fromTo(element,
-        { x, y, opacity: 0.22 },
+        { x, y, opacity: 0 },
         {
           x: 0,
           y: 0,
           opacity: 1,
-          duration: 0.82,
+          duration: 0.75,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '#contact',
-            start: 'top 82%',
+            start: 'top 85%',
             once: true,
             invalidateOnRefresh: true,
           },
@@ -583,20 +173,18 @@ onMounted(() => {
     })
 
     gsap.utils.toArray('#contact .contact-navigation a').forEach((link, index) => {
-      const fromLeft = index % 2 === 0
       gsap.fromTo(link,
-        { x: fromLeft ? -34 : 34, y: index % 4 < 2 ? 16 : -16, opacity: 0.2 },
+        { x: index % 2 === 0 ? -24 : 24, opacity: 0 },
         {
           x: 0,
-          y: 0,
           opacity: 1,
-          duration: 0.72,
-          delay: index * 0.055,
+          duration: 0.6,
+          delay: index * 0.045,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: link,
-            start: 'top 88%',
+            start: 'top 90%',
             once: true,
             invalidateOnRefresh: true,
           },
@@ -605,84 +193,63 @@ onMounted(() => {
     })
 
     gsap.fromTo('.about-word',
-      { yPercent: 80, opacity: 0.18 },
+      { yPercent: 85, opacity: 0.16 },
       {
         yPercent: 0,
         opacity: 1,
         duration: 1,
-        stagger: 0.06,
+        stagger: 0.045,
         ease: 'none',
         scrollTrigger: {
           trigger: '.about-lead',
-          start: 'top 100%',
-          end: 'top 22%',
-          scrub: 0.8,
+          start: 'top 92%',
+          end: 'top 32%',
+          scrub: 0.75,
           invalidateOnRefresh: true,
         },
       },
     )
 
-    gsap.utils.toArray('.about-type-line').forEach((line) => {
-      gsap.fromTo(line.querySelectorAll('.about-type-word'),
-        { yPercent: 80, opacity: 0.18 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.055,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 100%',
-            end: 'top 34%',
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
+    gsap.fromTo('#about .about-eyebrow, #about .about-copy, #about .about-meta-grid',
+      { y: 24, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          once: true,
+          invalidateOnRefresh: true,
         },
-      )
-    })
+      },
+    )
 
     const animateDirectionalCards = (selector) => {
       gsap.utils.toArray(selector).forEach((card, index) => {
         const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
-        // Keep the reveal inside the viewport so card edges and text never slide off-screen.
-        const distance = isTouchDevice ? 0 : Math.min(34, window.innerWidth * 0.02)
-        const direction = index === 0
-          ? { x: -distance, y: 34 }
-          : index === 1
-            ? { x: distance, y: 34 }
-            : { x: 0, y: 90 }
+        const distance = isTouchDevice ? 0 : Math.min(28, window.innerWidth * 0.018)
+        const direction = index % 2 === 0
+          ? { x: -distance, y: 26 }
+          : { x: distance, y: 26 }
 
         gsap.fromTo(card,
-          { ...direction, scale: 0.965, opacity: 0.62 },
+          { ...direction, scale: 0.97, opacity: 0.45 },
           {
             x: 0,
             y: 0,
             scale: 1,
             opacity: 1,
-            ease: 'none',
+            duration: 0.72,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: card,
-              start: 'top 96%',
-              end: 'top 56%',
-              scrub: 0.65,
-              invalidateOnRefresh: true,
-            },
-          },
-        )
-
-        gsap.fromTo(card.querySelectorAll('.directional-type-word'),
-          { yPercent: 55, opacity: 0.45 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            stagger: 0.035,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 92%',
-              end: 'top 52%',
-              scrub: 0.65,
+              start: 'top 88%',
+              once: true,
               invalidateOnRefresh: true,
             },
           },
@@ -695,19 +262,21 @@ onMounted(() => {
 
     gsap.utils.toArray('.project-card').forEach((card, index) => {
       const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
-      const offset = isTouchDevice ? 32 : 96
+      const offset = isTouchDevice ? 20 : 48
       const fromX = index % 2 === 0 ? -offset : offset
       gsap.fromTo(card,
-        { x: fromX, opacity: 0.45 },
+        { x: fromX, y: 24, opacity: 0.35 },
         {
           x: 0,
+          y: 0,
           opacity: 1,
-          ease: 'none',
+          duration: 0.78,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: card,
-            start: 'top 94%',
-            end: 'top 54%',
-            scrub: 0.8,
+            start: 'top 88%',
+            once: true,
             invalidateOnRefresh: true,
           },
         },
@@ -725,7 +294,7 @@ onMounted(() => {
         defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: card,
-          start: 'top 82%',
+          start: 'top 84%',
           once: true,
           invalidateOnRefresh: true,
         },
@@ -733,16 +302,16 @@ onMounted(() => {
 
       showcase
         .fromTo(art,
-          { y: 22, opacity: 0.72 },
-          { y: 0, opacity: 1, duration: 0.72, clearProps: 'transform,opacity' },
+          { y: 18, opacity: 0.75 },
+          { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' },
         )
         .fromTo(mockup,
           {
-            y: 28,
-            z: -90,
-            scale: 0.92,
-            rotationX: 7,
-            rotationY: -16,
+            y: 22,
+            z: -70,
+            scale: 0.94,
+            rotationX: 6,
+            rotationY: -12,
             rotationZ: index === 2 ? 1.5 : -1.5,
             transformPerspective: 1000,
             opacity: 0,
@@ -756,104 +325,71 @@ onMounted(() => {
             rotationZ: index === 2 ? 1.5 : -1.5,
             transformPerspective: 1000,
             opacity: 1,
-            duration: 1.05,
+            duration: 0.9,
           },
-          '-=0.48',
+          '-=0.45',
         )
 
       gsap.to(mockup, {
-        z: 32,
-        rotationX: -4,
-        rotationY: isTouchDevice ? 13 : 24,
-        duration: isTouchDevice ? 3.2 : 2.4,
-        delay: 1.05,
+        z: 24,
+        rotationX: -3,
+        rotationY: isTouchDevice ? 10 : 18,
+        duration: isTouchDevice ? 3.2 : 2.6,
+        delay: 0.9,
         ease: 'sine.inOut',
         repeat: -1,
         yoyo: true,
         scrollTrigger: {
           trigger: card,
-          start: 'top 82%',
+          start: 'top 84%',
           once: true,
         },
       })
     })
 
-    const approachDirections = [
-      { x: -38, y: 0 },
-      { x: 38, y: 0 },
-      { x: 0, y: -34 },
-      { x: 0, y: 34 },
-    ]
     const directionalPanels = [
-      { selector: '#approach .skill-panel', x: -52, y: 0 },
-      { selector: '#approach .process-panel', x: 0, y: 48 },
-      { selector: '#approach .approach-quote', x: 52, y: 0 },
+      { selector: '#approach .skill-panel', x: -34, y: 0 },
+      { selector: '#approach .process-panel', x: 0, y: 32 },
+      { selector: '#approach .approach-quote', x: 34, y: 0 },
     ]
 
     directionalPanels.forEach(({ selector, x, y }) => {
       const panel = document.querySelector(selector)
       if (!panel) return
       gsap.fromTo(panel,
-        { x, y, opacity: 0.28 },
+        { x, y, opacity: 0 },
         {
           x: 0,
           y: 0,
           opacity: 1,
-          ease: 'none',
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: panel,
-            start: 'top 94%',
-            end: 'top 62%',
-            scrub: 0.75,
+            start: 'top 88%',
+            once: true,
             invalidateOnRefresh: true,
           },
         },
       )
     })
 
-    const quoteDirections = [
-      { selector: '#approach .quote-mark', x: -34, y: 0 },
-      { selector: '#approach .approach-quote blockquote', x: 38, y: 0 },
-      { selector: '#approach .quote-signoff', x: 0, y: -28 },
-      { selector: '#approach .quote-link', x: 0, y: 28 },
-    ]
-    quoteDirections.forEach(({ selector, x, y }) => {
-      const element = document.querySelector(selector)
-      if (!element) return
-      gsap.fromTo(element,
-        { x, y, opacity: 0.3, scale: 0.97 },
-        {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 94%',
-            end: 'top 62%',
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-          },
-        },
-      )
-    })
-
-    gsap.utils.toArray('#approach .tech-logo, #approach .adobe-mark').forEach((item, index) => {
-      const direction = approachDirections[index % approachDirections.length]
+    gsap.utils.toArray('#approach .tech-logo, #approach .adobe-mark, #approach .game-badge').forEach((item, index) => {
       gsap.fromTo(item,
-        { ...direction, opacity: 0.18, scale: 0.88 },
+        { y: 16, opacity: 0, scale: 0.92 },
         {
-          x: 0,
           y: 0,
           opacity: 1,
           scale: 1,
-          ease: 'none',
+          duration: 0.45,
+          delay: (index % 6) * 0.04,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: item,
-            start: 'top 94%',
-            end: 'top 72%',
-            scrub: 0.65,
+            start: 'top 92%',
+            once: true,
             invalidateOnRefresh: true,
           },
         },
@@ -870,9 +406,9 @@ onMounted(() => {
       const incomingContent = panel.querySelector(':scope > .shell, :scope > .typing-layout') || panel.firstElementChild
 
       gsap.to(previousPanel, {
-        yPercent: -5,
-        scale: 0.92,
-        opacity: 0.58,
+        yPercent: -4,
+        scale: 0.94,
+        opacity: 0.65,
         ease: 'none',
         transformOrigin: '50% 0%',
         scrollTrigger: {
@@ -886,7 +422,7 @@ onMounted(() => {
 
       if (!incomingContent) return
       gsap.fromTo(incomingContent,
-        { y: 54, scale: 0.965 },
+        { y: 42, scale: 0.975 },
         {
           y: 0,
           scale: 1,
@@ -903,8 +439,8 @@ onMounted(() => {
     })
 
     gsap.to('.hero-backdrop-name', {
-      yPercent: 38,
-      opacity: 0.28,
+      yPercent: 32,
+      opacity: 0.25,
       ease: 'none',
       scrollTrigger: {
         trigger: '.hero',
@@ -978,7 +514,7 @@ onUnmounted(() => {
           </aside>
         </div>
         <div class="hero-facts" aria-label="Portfolio highlights">
-          <div><strong>{{ String(projects.length).padStart(2, '0') }}</strong><span>FEATURED PROJECT</span></div>
+          <div><strong>{{ String(projects.length).padStart(2, '0') }}</strong><span>FEATURED PROJECTS</span></div>
           <div><strong>PH</strong><span>BASED IN DAVAO</span></div>
           <div><strong>VUE</strong><span>CURRENTLY LEARNING</span></div>
         </div>
@@ -986,7 +522,7 @@ onUnmounted(() => {
       </div>
       <div class="hero-visual">
         <div class="portrait-card" aria-label="Editorial portrait of Kenneth Lance Jorolan">
-          <img class="profile-photo" src="/images/kenneth-lance-jorolan.png?v=2" alt="Kenneth Lance Jorolan in a dark jacket" fetchpriority="high" />
+          <img class="profile-photo" src="/images/kenneth-lance-jorolan.png?v=7" alt="Kenneth Lance Jorolan in a dark jacket" fetchpriority="high" />
         </div>
       </div>
       <div class="hero-marquee" aria-hidden="true">
@@ -1001,7 +537,17 @@ onUnmounted(() => {
       <div class="shell about-grid">
         <p class="eyebrow about-eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT ME</p>
         <h2 class="about-lead" :aria-label="profile.bio[0]"><template v-for="(word, index) in profile.bio[0].split(' ')" :key="index"><span class="about-word-mask" aria-hidden="true"><span class="about-word">{{ word }}</span></span>{{ ' ' }}</template></h2>
-        <div class="about-copy"><p>{{ profile.bio[1] }}</p><div class="location-note"><span class="location-icon">◎</span><span>Currently based in<br /><strong>{{ profile.location }}</strong></span></div></div>
+        <div class="about-bottom">
+          <div class="about-copy">
+            <p>{{ profile.bio[1] }}</p>
+            <div class="location-note"><span class="location-icon">◎</span><span>Currently based in<br /><strong>{{ profile.location }}</strong></span></div>
+          </div>
+          <div class="about-meta-grid" aria-label="Developer profile summary">
+            <div class="about-meta-card"><span>PRIMARY STACK</span><strong>Vue 3 · Vuetify · GSAP</strong></div>
+            <div class="about-meta-card"><span>EXPLORING NEXT</span><strong>Laravel · PostgreSQL</strong></div>
+            <div class="about-meta-card"><span>AVAILABILITY</span><strong>Open to collaborate</strong></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1009,7 +555,7 @@ onUnmounted(() => {
       <div class="shell">
         <div class="section-heading" data-reveal>
           <div><p class="eyebrow"><span class="eyebrow-line"></span> EDUCATION</p><h2>Where I’ve <em>learned.</em></h2></div>
-          <span class="section-count">( 02 )</span>
+          <span class="section-count">( 03 )</span>
         </div>
         <div class="education-grid">
           <article class="education-card education-panel-light">
@@ -1039,17 +585,7 @@ onUnmounted(() => {
         <div class="section-heading" data-reveal>
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> WORK EXPERIENCE</p>
-            <h2 aria-label="Where I’ve contributed.">
-              <template v-for="(word, wordIndex) in experienceTitleWords" :key="word">
-                <em v-if="wordIndex === 2" class="experience-title-word" aria-hidden="true">
-                  <span v-for="(character, characterIndex) in word" :key="characterIndex" class="experience-title-char">{{ character }}</span>
-                </em>
-                <span v-else class="experience-title-word" aria-hidden="true">
-                  <span v-for="(character, characterIndex) in word" :key="characterIndex" class="experience-title-char">{{ character }}</span>
-                </span>
-                <span v-if="wordIndex < experienceTitleWords.length - 1" aria-hidden="true"> </span>
-              </template>
-            </h2>
+            <h2>Where I’ve <em>contributed.</em></h2>
           </div>
           <span class="section-count">( 03 )</span>
         </div>
@@ -1075,7 +611,7 @@ onUnmounted(() => {
 
     <section id="work" class="work section-pad">
       <div class="shell">
-        <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</p><h2>Things I’ve <em>made.</em></h2></div><span class="section-count">( 04 )</span></div>
+        <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</p><h2>Things I’ve <em>made.</em></h2></div><span class="section-count">( {{ String(projects.length).padStart(2, '0') }} )</span></div>
         <div class="project-grid">
           <article v-for="project in projects" :key="project.number" class="project-card">
             <div class="project-art" :class="project.art" aria-hidden="true">
@@ -1109,18 +645,7 @@ onUnmounted(() => {
       <div class="shell approach-grid">
         <article class="approach-panel skill-panel">
           <p class="eyebrow"><span class="eyebrow-line"></span> SKILLS & INTERESTS</p>
-          <h2 aria-label="Creative by nature.">
-            <template v-for="(word, wordIndex) in approachTitleWords" :key="word">
-              <em v-if="wordIndex === 2" class="approach-title-word" aria-hidden="true">
-                <span v-for="(character, characterIndex) in word" :key="characterIndex" class="approach-title-char">{{ character }}</span>
-              </em>
-              <span v-else class="approach-title-word" aria-hidden="true">
-                <span v-for="(character, characterIndex) in word" :key="characterIndex" class="approach-title-char">{{ character }}</span>
-              </span>
-              <br v-if="wordIndex === 1" aria-hidden="true" />
-              <span v-else-if="wordIndex < 2" aria-hidden="true"> </span>
-            </template>
-          </h2>
+          <h2>Creative by<br /><em>nature.</em></h2>
           <p class="panel-copy">Tools I use to build, create, and unwind.</p>
           <div class="tool-group">
             <h3>WEB DEVELOPMENT</h3>

@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <Transition name="mad-loader-fade">
-      <div v-if="isLoading" class="mad-loader" role="status" aria-label="Loading portfolio">
+      <div v-if="isLoading" class="mad-loader" role="status" aria-label="Loading portfolio" @click="isLoading = false">
         <div class="mad-loader-content">
           <p class="mad-loader-kicker">KENNETH LANCE JOROLAN <span>· PORTFOLIO</span></p>
           <h1 aria-hidden="true"><span v-for="(letter, index) in ['M', 'A', 'D']" :key="letter" :style="{ '--letter-index': index }">{{ letter }}</span><i>.</i></h1>
@@ -40,7 +40,7 @@ let loaderTimer
 let routeTimer
 let routeTimeline
 let routeCompletion
-const cursorBendSelector = '.project-card, .education-card, .experience-entry, .gallery-card, .tech-logo, .tech-logo > i, .tech-logo > svg, .tech-logo > b, .game-logo, .adobe-mark, .game-badge, .process-list li, .approach-quote, .approach-type-char, .contact-type-char, .scroll-title-char, .directional-type-char, .about-type-char, .arcade-type-char'
+const cursorBendSelector = '.project-card, .education-card, .experience-entry, .gallery-card, .tech-logo, .adobe-mark, .game-badge, .process-list li, .approach-quote'
 
 function handleCursorBend(event) {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || reducedMotion()) return
@@ -51,7 +51,7 @@ function handleCursorBend(event) {
   const bounds = target.getBoundingClientRect()
   const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1
   const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1
-  const strength = target.matches('.tech-logo, .tech-logo > i, .tech-logo > svg, .tech-logo > b, .game-logo, .adobe-mark, .game-badge, .approach-type-char, .contact-type-char, .scroll-title-char, .directional-type-char, .about-type-char, .arcade-type-char') ? 12 : 7
+  const strength = target.matches('.tech-logo, .adobe-mark, .game-badge') ? 10 : 5.5
   target.style.setProperty('--cursor-bend-x', `${(x * strength).toFixed(2)}deg`)
   target.style.setProperty('--cursor-bend-y', `${(-y * strength).toFixed(2)}deg`)
   target.classList.add('cursor-bending')
@@ -175,7 +175,8 @@ onMounted(() => {
   if (routeCurtain.value) gsap.set(routeCurtain.value, { yPercent: -105, autoAlpha: 0 })
   document.addEventListener('pointermove', handleCursorBend, { passive: true })
   document.addEventListener('pointerout', resetCursorBend, { passive: true })
-  loaderTimer = window.setTimeout(() => { isLoading.value = false }, 4550)
+  const loaderDuration = reducedMotion() ? 250 : 1650
+  loaderTimer = window.setTimeout(() => { isLoading.value = false }, loaderDuration)
 })
 
 onBeforeUnmount(() => {
@@ -194,32 +195,33 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   overflow: hidden;
+  cursor: pointer;
   color: #f6f1e5;
   background:
-    radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 4%), transparent 48%),
-    #080808;
+    radial-gradient(ellipse at 50% 45%, rgb(143 82 155 / 16%), transparent 52%),
+    #07070a;
 }
 .mad-loader::before,
 .mad-loader::after {
   position: absolute;
   width: min(68vw, 680px);
   aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 9%);
+  border: 1px solid rgb(201 174 220 / 13%);
   border-radius: 50%;
   content: '';
   animation: mad-loader-orbit 8s ease-in-out infinite alternate;
 }
-.mad-loader::after { width: min(48vw, 480px); animation-delay: -4s; }
+.mad-loader::after { width: min(48vw, 480px); border-color: rgb(228 108 187 / 14%); animation-delay: -4s; }
 .mad-loader-content { position: relative; z-index: 1; width: min(520px, calc(100% - 48px)); text-align: center; }
-.mad-loader-kicker, .mad-loader-note { color: #aaa59d; font: 9px var(--mono, monospace); letter-spacing: .16em; }
-.mad-loader-kicker { margin: 0 0 15px; }
+.mad-loader-kicker, .mad-loader-note { color: #b7adc2; font: 500 11px/1.4 var(--mono, monospace); letter-spacing: .16em; }
+.mad-loader-kicker { margin: 0 0 16px; }
 .mad-loader-kicker span { color: #f6f1e5; }
-.mad-loader-content h1 { display: flex; justify-content: center; margin: 0; font: 800 clamp(100px, 25vw, 190px)/.9 var(--display, sans-serif); letter-spacing: -.1em; }
-.mad-loader-content h1 span { display: inline-block; opacity: 0; animation: mad-letter-arrive .75s cubic-bezier(.2,.75,.25,1) forwards; animation-delay: calc(var(--letter-index) * 120ms); }
-.mad-loader-content h1 i { align-self: flex-start; margin: .07em 0 0 .015em; color: #f6f1e5; font: italic 400 .68em/1 Georgia, serif; opacity: 0; animation: mad-letter-arrive .55s ease-out .42s forwards; }
-.mad-loader-track { width: min(190px, 58%); height: 1px; margin: 28px auto 15px; overflow: hidden; background: rgb(255 255 255 / 17%); }
-.mad-loader-track span { display: block; width: 38%; height: 100%; background: #f6f1e5; animation: mad-loader-progress 1.25s cubic-bezier(.5,0,.3,1) infinite; }
-.mad-loader-note { margin: 0; font-size: 7px; letter-spacing: .11em; }
+.mad-loader-content h1 { display: flex; justify-content: center; margin: 0; font: 800 clamp(96px, 22vw, 176px)/.92 var(--display, sans-serif); letter-spacing: -.045em; }
+.mad-loader-content h1 span { display: inline-block; opacity: 0; animation: mad-letter-arrive .65s cubic-bezier(.2,.75,.25,1) forwards; animation-delay: calc(var(--letter-index) * 90ms); }
+.mad-loader-content h1 i { align-self: flex-start; margin: .06em 0 0 .02em; color: #d4b5ea; font: italic 400 .68em/1 Georgia, serif; opacity: 0; animation: mad-letter-arrive .5s ease-out .3s forwards; }
+.mad-loader-track { width: min(210px, 60%); height: 2px; margin: 26px auto 16px; overflow: hidden; border-radius: 99px; background: rgb(255 255 255 / 14%); }
+.mad-loader-track span { display: block; width: 42%; height: 100%; background: linear-gradient(90deg, #ac91c0, #f6f1e5); animation: mad-loader-progress 1.1s cubic-bezier(.5,0,.3,1) infinite; }
+.mad-loader-note { margin: 0; font-size: 10px; letter-spacing: .14em; }
 .mad-loader-fade-leave-active { transition: opacity .45s ease, visibility .45s ease; }
 .mad-loader-fade-leave-to { visibility: hidden; opacity: 0; }
 .route-curtain {

@@ -141,21 +141,54 @@ onUnmounted(() => window.clearInterval(timerId))
 </template>
 
 <style scoped>
-.typing-challenge { padding-top: 32px; padding-bottom: 108px; }
-.typing-layout { display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: clamp(38px, 7vw, 92px); }
-.typing-intro h2 { margin: 0; color: #f5eefc; font: 700 clamp(43px, 5.5vw, 68px)/.98 var(--display); letter-spacing: -.065em; }.typing-intro h2 em { color: #c9aedc; font: italic 400 1em Georgia, serif; letter-spacing: -.06em; }
-.typing-description { max-width: 360px; margin: 18px 0 28px; color: #c4b4d1; font-size: 12px; line-height: 1.8; }
-.typing-how { display: flex; align-items: center; gap: 11px; color: #ad9abc; font-size: 10px; line-height: 1.7; }.typing-how strong { color: #e7daef; font-weight: 500; }.typing-how-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid rgb(227 206 243 / 19%); border-radius: 10px; color: #dfc4ed; background: rgb(172 145 192 / 12%); font-size: 22px; }
-.typing-panel { min-width: 0; padding: 25px; border: 1px solid rgb(227 206 243 / 23%); border-radius: 22px; background: linear-gradient(145deg, rgb(87 40 102 / 26%), rgb(43 16 60 / 36%)); box-shadow: 0 24px 65px rgb(9 3 18 / 30%), inset 0 1px rgb(255 255 255 / 14%); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-.typing-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; }.typing-label { color: #bba5cb; font: 8px var(--mono); letter-spacing: .1em; }.typing-header h3 { margin: 6px 0 0; color: #f5eefc; font: 600 clamp(17px, 2vw, 22px)/1.2 var(--display); letter-spacing: -.04em; }.timer-display { display: flex; min-width: 67px; flex-direction: column; align-items: center; padding: 8px 10px; border: 1px solid rgb(227 206 243 / 18%); border-radius: 11px; background: rgb(20 11 28 / 25%); }.timer-display strong { color: #e7d5f1; font: 700 22px/1 var(--display); font-variant-numeric: tabular-nums; }.timer-display small { margin-top: 4px; color: #aa96b8; font: 6px var(--mono); letter-spacing: .12em; }.timer-display.timer-urgent { border-color: rgb(244 143 143 / 45%); box-shadow: 0 0 20px rgb(244 100 130 / 14%); }.timer-urgent strong { color: #ffb1c2; }
-.typing-modes { display: flex; align-items: center; gap: 7px; margin-top: 19px; padding-bottom: 15px; border-bottom: 1px solid rgb(227 206 243 / 13%); }.typing-modes button { padding: 7px 11px; border: 1px solid transparent; border-radius: 99px; color: #b6a4c2; background: transparent; font: 8px var(--mono); cursor: pointer; }.typing-modes button.selected { border-color: rgb(227 206 243 / 21%); color: #f2e8f8; background: rgb(172 145 192 / 15%); }.typing-modes button:disabled { cursor: not-allowed; opacity: .55; }.typing-live { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: #a997b4; font: 7px var(--mono); letter-spacing: .06em; }.typing-live i { width: 5px; height: 5px; border-radius: 50%; background: #a9d89a; box-shadow: 0 0 8px #a9d89a; }
-.typing-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 15px 0 12px; }.typing-stats > div { display: grid; gap: 4px; padding: 10px 11px; border: 1px solid rgb(227 206 243 / 12%); border-radius: 10px; background: rgb(255 255 255 / 3%); }.typing-stats strong { color: #f0e6f6; font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }.typing-stats strong small { margin-left: 1px; color: #c9aedc; font-size: 11px; }.typing-stats span { color: #a997b4; font: 6px var(--mono); letter-spacing: .07em; }
-.typing-status { margin: 0 0 9px; color: #d3c1df; font-size: 9px; }.passage-wrap { max-height: 145px; padding: 14px; overflow: auto; border: 1px solid rgb(227 206 243 / 15%); border-radius: 11px; background: rgb(15 8 21 / 32%); cursor: text; }.passage-disabled { opacity: .76; }.typing-passage { color: #9685a1; font: 12px/1.95 var(--mono); letter-spacing: .005em; white-space: pre-wrap; overflow-wrap: anywhere; }.typing-passage .typed-correct { color: #e9d9f2; }.typing-passage .typed-error { border-radius: 2px; color: #ffc0cd; background: rgb(220 82 112 / 28%); }.typing-passage .typing-current { border-bottom: 1px solid #e8cbf6; color: #f4e9fa; animation: typing-caret 1s steps(2, start) infinite; }
-.typing-input { display: block; width: 100%; min-height: 58px; margin-top: 10px; padding: 12px 13px; resize: vertical; border: 1px solid rgb(227 206 243 / 18%); border-radius: 10px; outline: none; color: #f5eefc; background: rgb(15 8 21 / 34%); font: 11px/1.6 var(--mono); transition: border-color .2s, box-shadow .2s; }.typing-input::placeholder { color: #8d7a99; }.typing-input:focus { border-color: #ac91c0; box-shadow: 0 0 0 3px rgb(172 145 192 / 11%); }.typing-input:disabled { opacity: .65; resize: none; }
-.typing-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }.typing-start { padding: 10px 13px; border: 1px solid rgb(227 206 243 / 25%); border-radius: 99px; color: #f3eafa; background: linear-gradient(110deg, rgb(87 40 102 / 60%), rgb(143 82 155 / 32%)); font-size: 9px; cursor: pointer; }.typing-start span { margin-left: 10px; color: #dfc4ed; font-size: 13px; }.typing-start:hover { border-color: rgb(227 206 243 / 45%); box-shadow: 0 0 20px rgb(172 145 192 / 13%); }.typing-hint { color: #a18eae; font-size: 8px; text-align: right; }
+.typing-challenge { padding-top: 32px; padding-bottom: clamp(72px, 8vw, 112px); background: var(--bg); }
+.typing-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: clamp(36px, 6vw, 84px); }
+.typing-intro h2 { margin: 0; color: var(--ink); font: 800 clamp(40px, 5.6vw, 76px)/.98 var(--display); letter-spacing: -.035em; }
+.typing-intro h2 em { color: var(--accent); font: italic 400 1em Georgia, serif; letter-spacing: -.02em; }
+.typing-description { max-width: 380px; margin: 18px 0 26px; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
+.typing-how { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.typing-how strong { color: var(--ink); font-weight: 600; }
+.typing-how-icon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--accent); background: var(--bg-elevated); font-size: 20px; }
+.typing-panel { min-width: 0; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 22px; background: var(--bg-glass); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.typing-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.typing-label { color: var(--accent); font: 500 10.5px var(--mono); letter-spacing: .12em; }
+.typing-header h3 { margin: 6px 0 0; color: var(--ink); font: 700 clamp(19px, 2.2vw, 25px)/1.2 var(--display); letter-spacing: -.025em; }
+.timer-display { display: flex; min-width: 74px; flex-direction: column; align-items: center; padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-charcoal); }
+.timer-display strong { color: var(--ink); font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; }
+.timer-display small { margin-top: 4px; color: var(--muted); font: 500 9px var(--mono); letter-spacing: .12em; }
+.timer-display.timer-urgent { border-color: rgb(244 100 130 / 55%); box-shadow: 0 0 20px rgb(244 100 130 / 16%); }
+.timer-urgent strong { color: #ff7a98; }
+.typing-modes { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+.typing-modes button { padding: 8px 13px; border: 1px solid transparent; border-radius: 99px; color: var(--muted); background: transparent; font: 500 11px var(--mono); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.typing-modes button.selected { border-color: var(--border-strong); color: var(--ink); background: var(--surface-charcoal); }
+.typing-modes button:disabled { cursor: not-allowed; opacity: .55; }
+.typing-live { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: var(--muted); font: 500 10px var(--mono); letter-spacing: .08em; }
+.typing-live i { width: 6px; height: 6px; border-radius: 50%; background: #65c97a; box-shadow: 0 0 8px #65c97a; }
+.typing-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 14px; }
+.typing-stats > div { display: grid; gap: 4px; padding: 12px 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-charcoal); }
+.typing-stats strong { color: var(--ink); font: 700 22px/1 var(--display); font-variant-numeric: tabular-nums; }
+.typing-stats strong small { margin-left: 2px; color: var(--accent); font-size: 13px; }
+.typing-stats span { color: var(--muted); font: 500 9.5px var(--mono); letter-spacing: .08em; }
+.typing-status { margin: 0 0 10px; color: var(--ink-soft); font-size: 12px; }
+.passage-wrap { max-height: 150px; padding: 15px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-charcoal); cursor: text; }
+.passage-disabled { opacity: .78; }
+.typing-passage { color: var(--muted); font: 13px/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.typing-passage .typed-correct { color: var(--ink); font-weight: 500; }
+.typing-passage .typed-error { border-radius: 2px; color: #ff9bb0; background: rgb(220 82 112 / 26%); }
+html[data-theme='light'] .typing-passage .typed-error { color: #9b2443; background: rgb(220 82 112 / 18%); }
+.typing-passage .typing-current { border-bottom: 2px solid var(--accent); color: var(--ink); animation: typing-caret 1s steps(2, start) infinite; }
+.typing-input { display: block; width: 100%; min-height: 62px; margin-top: 12px; padding: 12px 14px; resize: vertical; border: 1px solid var(--border-strong); border-radius: 12px; outline: none; color: var(--ink); background: var(--surface-charcoal); font: 13px/1.6 var(--mono); transition: border-color .2s, box-shadow .2s; }
+.typing-input::placeholder { color: var(--muted); opacity: .75; }
+.typing-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(172 145 192 / 16%); }
+.typing-input:disabled { opacity: .65; resize: none; }
+.typing-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.typing-start { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border: 1px solid transparent; border-radius: 99px; color: var(--surface-bone-ink); background: var(--surface-bone); font: 600 12px var(--display); cursor: pointer; transition: transform .2s ease, opacity .2s ease; }
+.typing-start span { font-size: 14px; }
+.typing-start:hover { transform: translateY(-2px); opacity: .92; }
+.typing-hint { color: var(--muted); font-size: 11px; text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 @keyframes typing-caret { to { border-color: transparent; } }
-@media (max-width: 760px) { .typing-challenge { padding-top: 4px; padding-bottom: 78px; }.typing-layout { grid-template-columns: 1fr; gap: 28px; }.typing-description { margin-bottom: 18px; }.typing-panel { padding: 21px; } }
-@media (max-width: 440px) { .typing-panel { padding: 17px 14px; border-radius: 17px; }.typing-stats { gap: 5px; }.typing-stats > div { padding: 9px 7px; }.typing-stats strong { font-size: 17px; }.typing-stats span { font-size: 5px; }.typing-modes button { padding-inline: 8px; }.typing-live { font-size: 6px; }.typing-actions { align-items: flex-start; flex-direction: column; }.typing-hint { text-align: left; } }
+@media (max-width: 900px) { .typing-challenge { padding-top: 12px; padding-bottom: 72px; }.typing-layout { grid-template-columns: 1fr; gap: 28px; }.typing-description { margin-bottom: 18px; } }
+@media (max-width: 480px) { .typing-panel { padding: 18px 15px; border-radius: 18px; }.typing-stats { gap: 6px; }.typing-stats > div { padding: 10px 8px; }.typing-stats strong { font-size: 18px; }.typing-modes button { padding-inline: 10px; }.typing-actions { align-items: flex-start; flex-direction: column; }.typing-hint { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .typing-passage .typing-current { animation: none; } }
 </style>
